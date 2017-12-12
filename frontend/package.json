@@ -1,0 +1,11 @@
+{
+  "name": "smart-contract-frontend",
+  "version": "1.2.0",
+  "private": true,
+  "main": "src/index.js",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "test": "cd .. && npm test"
+  },
+  "license": "MIT"
+}
