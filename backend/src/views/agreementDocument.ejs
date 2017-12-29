@@ -1,0 +1,300 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Residential Lease Agreement <%= agreement.id %> | <%= agreement.normalized.jurisdictionName %></title>
+  <style>
+    :root {
+      color-scheme: light;
+    }
+    * {
+      box-sizing: border-box;
+    }
+    body {
+      margin: 0;
+      padding: 2rem 1rem;
+      background: #f1f5f9;
+      color: #0f172a;
+      font-family: Georgia, "Times New Roman", serif;
+      line-height: 1.55;
+    }
+    .document-sheet {
+      max-width: 860px;
+      margin: 0 auto;
+      background: #ffffff;
+      border: 1px solid #cbd5e1;
+      padding: 2.75rem 3rem;
+    }
+    .doc-header {
+      border-bottom: 2px solid #0f172a;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+    }
+    .doc-kicker {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #334155;
+      margin: 0 0 0.35rem 0;
+    }
+    h1 {
+      font-size: 1.75rem;
+      margin: 0 0 0.5rem 0;
+      color: #0f172a;
+    }
+    .doc-subtitle {
+      margin: 0;
+      font-size: 0.95rem;
+      color: #334155;
+    }
+    h2 {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      border-bottom: 1px solid #cbd5e1;
+      padding-bottom: 0.35rem;
+      margin: 1.85rem 0 0.85rem 0;
+      color: #1e293b;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-bottom: 1.25rem;
+      font-size: 0.94rem;
+    }
+    caption {
+      text-align: left;
+      font-weight: 700;
+      margin-bottom: 0.4rem;
+      color: #1e293b;
+    }
+    th, td {
+      border: 1px solid #cbd5e1;
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #f8fafc;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+    }
+    .clause-item {
+      margin-bottom: 1.15rem;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .clause-heading {
+      font-weight: 700;
+      margin: 0 0 0.25rem 0;
+      font-size: 1rem;
+    }
+    .clause-body {
+      margin: 0;
+      text-align: justify;
+    }
+    .warning-box {
+      border-left: 4px solid #b45309;
+      background: #fffbeb;
+      padding: 0.75rem 1rem;
+      margin: 1rem 0;
+      font-size: 0.92rem;
+    }
+    .signatures-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.5rem;
+      margin-top: 1.25rem;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .signature-card {
+      border: 1px solid #cbd5e1;
+      padding: 1rem;
+    }
+    .signature-line {
+      border-bottom: 1px solid #0f172a;
+      height: 2.2rem;
+      margin-bottom: 0.45rem;
+    }
+    .signature-meta {
+      margin: 0;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    .verification-footer {
+      margin-top: 2.25rem;
+      border: 1px solid #94a3b8;
+      background: #f8fafc;
+      padding: 1rem 1.2rem;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 0.82rem;
+      page-break-inside: avoid;
+      break-inside: avoid;
+    }
+    .verification-footer h2 {
+      margin-top: 0;
+      font-size: 0.88rem;
+    }
+    .mono {
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      word-break: break-all;
+      font-size: 0.79rem;
+    }
+    @media print {
+      body {
+        background: #ffffff;
+        padding: 0;
+      }
+      .document-sheet {
+        border: 0;
+        padding: 0.5in;
+        max-width: none;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="document-sheet">
+    <header class="doc-header">
+      <p class="doc-kicker">Statutory Residential Tenancy Instrument</p>
+      <h1>Residential Lease Agreement</h1>
+      <p class="doc-subtitle">
+        Agreement ID: <span class="mono"><%= agreement.id %></span> &middot;
+        Jurisdiction: <%= agreement.normalized.jurisdictionName %> (<%= agreement.normalized.statute %>)
+      </p>
+    </header>
+
+    <main>
+      <section aria-labelledby="summary-heading">
+        <h2 id="summary-heading">Schedule A &mdash; Core Tenancy Particulars</h2>
+        <table>
+          <caption>Premises, Term, and Financial Summary</caption>
+          <tbody>
+            <tr>
+              <th scope="row">Premises Address</th>
+              <td><%= agreement.summary.premisesAddress %></td>
+            </tr>
+            <tr>
+              <th scope="row">Tenancy Term</th>
+              <td>
+                <% if (agreement.normalized.term.type === 'fixed') { %>
+                  Fixed term from <%= agreement.normalized.term.startDate %> to <%= agreement.normalized.term.endDate %> (<%= agreement.normalized.term.durationDays %> days)
+                <% } else { %>
+                  Periodic month-to-month commencing <%= agreement.normalized.term.startDate %>
+                <% } %>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Monthly Rent</th>
+              <td>
+                <%= agreement.normalized.currency %> <%= agreement.normalized.financials.monthlyRent.toFixed(2) %>
+                (<%= agreement.normalized.financials.monthlyRentWords %> <%= agreement.normalized.currency %>)
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Total Upfront Deposits</th>
+              <td>
+                <%= agreement.normalized.currency %> <%= agreement.summary.totalUpfrontDeposits.toFixed(2) %>
+                (Security: <%= agreement.normalized.financials.securityDeposit.toFixed(2) %>,
+                Keys: <%= agreement.normalized.financials.keyDeposit.toFixed(2) %>,
+                Pet: <%= agreement.normalized.financials.petDeposit.toFixed(2) %>)
+              </td>
+            </tr>
+            <tr>
+              <th scope="row">Execution Date</th>
+              <td><%= agreement.normalized.term.signingDate %></td>
+            </tr>
+          </tbody>
+        </table>
+
+        <table>
+          <caption>Contracting Parties</caption>
+          <thead>
+            <tr>
+              <th scope="col">Role</th>
+              <th scope="col">Full Legal Name</th>
+              <th scope="col">Notice Email</th>
+              <th scope="col">Telephone</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% agreement.normalized.landlords.forEach(function(landlord) { %>
+              <tr>
+                <td>Landlord</td>
+                <td><%= landlord.fullName %></td>
+                <td><%= landlord.email %></td>
+                <td><%= landlord.phone || 'N/A' %></td>
+              </tr>
+            <% }); %>
+            <% agreement.normalized.tenants.forEach(function(tenant) { %>
+              <tr>
+                <td>Tenant</td>
+                <td><%= tenant.fullName %></td>
+                <td><%= tenant.email %></td>
+                <td><%= tenant.phone || 'N/A' %></td>
+              </tr>
+            <% }); %>
+          </tbody>
+        </table>
+      </section>
+
+      <% if (agreement.warnings && agreement.warnings.length > 0) { %>
+        <section aria-labelledby="statutory-notices-heading">
+          <h2 id="statutory-notices-heading">Statutory Compliance Notices</h2>
+          <% agreement.warnings.forEach(function(warning) { %>
+            <div class="warning-box">
+              <strong><%= warning.code %>:</strong> <%= warning.message %>
+            </div>
+          <% }); %>
+        </section>
+      <% } %>
+
+      <section aria-labelledby="clauses-heading">
+        <h2 id="clauses-heading">Schedule B &mdash; Operative Lease Clauses</h2>
+        <% agreement.clauses.forEach(function(clause) { %>
+          <article class="clause-item">
+            <h3 class="clause-heading">Clause <%= clause.number %>. <%= clause.title %></h3>
+            <p class="clause-body"><%= clause.text %></p>
+          </article>
+        <% }); %>
+      </section>
+
+      <section aria-labelledby="signatures-heading">
+        <h2 id="signatures-heading">Execution and Signatures</h2>
+        <div class="signatures-grid">
+          <% agreement.normalized.landlords.forEach(function(landlord) { %>
+            <div class="signature-card">
+              <div class="signature-line"></div>
+              <p class="signature-meta"><strong>Landlord:</strong> <%= landlord.fullName %></p>
+              <p class="signature-meta">Date: <%= agreement.normalized.term.signingDate %></p>
+            </div>
+          <% }); %>
+          <% agreement.normalized.tenants.forEach(function(tenant) { %>
+            <div class="signature-card">
+              <div class="signature-line"></div>
+              <p class="signature-meta"><strong>Tenant:</strong> <%= tenant.fullName %></p>
+              <p class="signature-meta">Date: <%= agreement.normalized.term.signingDate %></p>
+            </div>
+          <% }); %>
+        </div>
+      </section>
+    </main>
+
+    <footer class="verification-footer" aria-labelledby="verification-heading">
+      <h2 id="verification-heading">Tamper-Evident Cryptographic Seal (<%= agreement.digest.algorithm %>)</h2>
+      <p><strong>Canonical Agreement Digest:</strong> <span class="mono"><%= agreement.digest.agreementHash %></span></p>
+      <p><strong>Normalized Terms Digest:</strong> <span class="mono"><%= agreement.digest.termsHash %></span></p>
+      <p><strong>Synthesized Clauses Digest:</strong> <span class="mono"><%= agreement.digest.clausesHash %></span></p>
+      <p><strong>Audit Chain Head (<%= agreement.auditTrail.length %> events):</strong> <span class="mono"><%= headAuditHash %></span></p>
+      <p><strong>Integrity Status:</strong> <%= integrity.verified ? 'VERIFIED' : 'TAMPER_DETECTED' %> &middot; Created <%= agreement.createdAt %></p>
+    </footer>
+  </div>
+</body>
+</html>
