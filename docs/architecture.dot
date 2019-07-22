@@ -1,0 +1,45 @@
+digraph SmartContractAudit {
+  rankdir=TB;
+  bgcolor="#fdfaf3";
+  pad="0.32";
+  nodesep=0.38;
+  ranksep=0.48;
+  fontname="Georgia";
+  node [fontname="Georgia", fontsize=10.5, style=filled, fillcolor="#fffbeb", color="#78350f", fontcolor="#451a03", penwidth=1.4];
+  edge [fontname="Georgia", fontsize=9.5, color="#78350f", fontcolor="#78350f"];
+
+  input [shape=box, fillcolor="#f5efe0", color="#78350f", label="Lease Terms Input\n(Rollup UI / POST /agreements)"];
+
+  subgraph cluster_engine {
+    label="Statutory Validation & Clause Synthesis (backend/src/engine)";
+    style="filled";
+    fillcolor="#fef3c7";
+    color="#78350f";
+    fontcolor="#451a03";
+    fontsize=11;
+
+    validator [shape=box, fillcolor="#fffbeb", color="#78350f", label="validator.js + jurisdictions.js\nDeposit Cap & Notice Rules (ON)"];
+    reject [shape=box, style="dashed,filled", fillcolor="#fee2e2", color="#991b1b", fontcolor="#7f1d1d", label="422 Rejection\nBlocks HTML Output"];
+    clauses [shape=note, fillcolor="#fdfaf3", color="#78350f", label="clauses.js + currencyWords.js\nStatutory Lease Clauses & HTML"];
+  }
+
+  subgraph cluster_audit {
+    label="Immutable SHA-256 Hash Chain (agreementStore.js)";
+    style="dashed,filled";
+    fillcolor="#f5efe0";
+    color="#78350f";
+    fontcolor="#451a03";
+    fontsize=11;
+
+    hash [shape=Mrecord, fillcolor="#fdfaf3", color="#78350f", label="{canonicalHash.js|termsHash + clausesHash -\> agreementHash}"];
+    store [shape=Mrecord, fillcolor="#fef3c7", color="#78350f", label="{Agreement Store|GENESIS_AUDIT_HASH Chain}"];
+    verify [shape=Mrecord, fillcolor="#fdfaf3", color="#78350f", label="{GET Read Verification|verifyAgreementIntegrity()}"];
+  }
+
+  input -> validator;
+  validator -> reject [label="invalid", color="#991b1b", fontcolor="#991b1b", style=dashed];
+  validator -> clauses [label="valid", color="#78350f"];
+  clauses -> hash [label="canonicalize"];
+  hash -> store [label="append"];
+  store -> verify [label="re-hash & check"];
+}
